@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app-loadgen
+  namespace: todo-app-system
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: todo-app-loadgen
+  template:
+    metadata:
+      labels:
+        app: todo-app-loadgen
+      annotations:
+        sidecar.istio.io/inject: "false"
+    spec:
+      containers:
+        - name: loadgen
+          image: busybox
+          command: ["/bin/sh", "-c"]
+          args:
+            - >
+              while true;
+              do wget -q -O- http://todo-app:3000 > /dev/null;
+              done

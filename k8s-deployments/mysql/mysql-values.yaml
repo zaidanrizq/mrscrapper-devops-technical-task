@@ -1,0 +1,35 @@
+architecture: "replication"
+
+global:
+  imageRegistry: "registry-1.docker.io"
+  security:
+    allowInsecureImages: true
+  
+image:
+  registry: "registry-1.docker.io"
+  repository: "bitnamilegacy/mysql"
+  tag: "9.4.0-debian-12-r1"
+
+auth:
+  existingSecret: mysql-secrets
+  database: "todo-app-db"
+  username: "admin-todo-app-db"
+
+primary:
+  resources:
+    requests:
+      cpu: 500m
+      memory: 500Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+secondary:
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 500m
+      memory: 500Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi

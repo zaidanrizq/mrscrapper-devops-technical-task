@@ -1,0 +1,27 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+    name: todo-app-http-scaled-object
+    namespace: todo-app-system
+    annotations:
+      httpscaledobject.keda.sh/skip-scaledobject-creation: "true"
+spec:
+    hosts:
+        - 34.128.88.225
+    pathPrefixes:
+        - /
+    scaleTargetRef:
+        name: todo-app
+        kind: Deployment
+        apiVersion: apps/v1
+        service: todo-app
+        port: 3000
+    replicas:
+        min: 2
+        max: 5
+    scaledownPeriod: 30
+    scalingMetric:
+        requestRate:
+            granularity: 1s
+            targetValue: 50
+            window: 1m
